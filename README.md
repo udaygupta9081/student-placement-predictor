@@ -7,7 +7,7 @@ It uses **Machine Learning** to provide accurate placement predictions and is bu
 ---
 
 ## 🛠 Tech Stack
-- **Python 3.x**
+- **Python 3.14**
 - **Flask** – Web framework
 - **NumPy & Pandas** – Data manipulation
 - **Scikit-learn** – Machine Learning model (classification)

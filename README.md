@@ -54,9 +54,9 @@ http://127.0.0.1:5000
 
 📊 ML Model
 
-Algorithm: Random Forest / Logistic Regression (replace with your actual model)
+Algorithm:  Logistic Regression
 
-Input features: Academic scores, skills, and other student info
+Input features: Iq and Cgpa
 
 Output: Placement Prediction – “Placed” or “Not Placed”
 
@@ -75,16 +75,6 @@ Uday Gupta
 GitHub
 
 Data Science enthusiast | Python & ML Developer
-
-⚡ Future Improvements
-
-Add more ML algorithms for comparison
-
-Improve frontend design
-
-Deploy on Heroku / Streamlit / Flask server
-
-Add user authentication for multiple students
 
 📄 License
 

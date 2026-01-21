@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Placement Predictor</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Animation Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        fade: "fadeIn 0.6s ease-in-out",
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            "0%": { opacity: 0, transform: "translateY(10px)" },
+                            "100%": { opacity: 1, transform: "translateY(0)" },
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center px-4">
+
+    <!-- Main Card -->
+    <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-lg animate-fade">
+
+        <!-- Title -->
+        <h1 class="text-3xl font-extrabold text-center text-indigo-700">
+            🎓 Placement Predictor
+        </h1>
+
+        <!-- Dataset Info -->
+        <p class="text-center text-sm text-gray-500 mt-2 mb-4 leading-relaxed">
+            Dataset Info: Model trained on <span class="font-semibold">a fide number of students(200-300)</span><br>
+            CGPA Range: <span class="font-semibold">3.3 – 10.0</span> |
+            IQ Range: <span class="font-semibold">37 – 233</span>
+        </p>
+
+        <!-- Info Section -->
+        <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-4 mb-6">
+            <h2 class="text-sm font-bold text-indigo-700 mb-2">
+                ℹ️ How this predictor works
+            </h2>
+            <ul class="text-sm text-gray-700 space-y-1">
+                <li>• Predicts placement chances using <b>CGPA</b> and <b>IQ</b>.</li>
+                <li>• Model trained on historical student placement data.</li>
+                <li>• Output represents probability, not certainty.</li>
+            </ul>
+        </div>
+
+        <!-- Form -->
+        <form id="predictForm" class="space-y-5">
+
+            <div>
+                <label class="block text-sm font-semibold text-gray-600 mb-1">
+                    CGPA
+                </label>
+                <input type="number" step="0.01" id="cgpa" placeholder="e.g. 7.8" class="w-full px-4 py-2 border border-gray-300 rounded-lg
+                    focus:outline-none focus:ring-2 focus:ring-indigo-400" required />
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-gray-600 mb-1">
+                    IQ Score
+                </label>
+                <input type="number" id="iq" placeholder="e.g. 110" class="w-full px-4 py-2 border border-gray-300 rounded-lg
+                    focus:outline-none focus:ring-2 focus:ring-indigo-400" required />
+            </div>
+
+            <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold
+                hover:bg-indigo-700 transition duration-300
+                focus:ring-4 focus:ring-indigo-300">
+                Predict Placement 🚀
+            </button>
+        </form>
+
+        <!-- Result -->
+        <div id="result" class="mt-6 text-center text-lg font-bold transition-all duration-300"></div>
+
+        <!-- Footer -->
+
+        <div class="mt-8 text-center space-y-3">
+            <p class="text-xs text-gray-400">
+                Built by <span class="font-semibold">Uday Kumar Gupta</span>
+            </p>
+
+            <div class="flex justify-center gap-6 text-sm">
+                <!-- GitHub Logo -->
+                <a href="https://github.com/udaygupta9081" target="_blank"
+                    class="text-gray-600 hover:text-black transition flex items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.724-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.744.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.775.418-1.305.76-1.605-2.665-.305-5.466-1.334-5.466-5.933 0-1.31.468-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 013.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.874.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.625-5.479 5.921.43.372.823 1.104.823 2.222v3.293c0 .319.218.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                    </svg>
+                    GitHub
+                </a>
+
+                <!-- LinkedIn Logo -->
+                <a href="https://www.linkedin.com/in/uday-gupta-in/" target="_blank"
+                    class="text-gray-600 hover:text-blue-600 transition flex items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M22.23 0H1.77C.792 0 0 .774 0 1.727v20.546C0 23.226.792 24 1.77 24h20.46c.978 0 1.77-.774 1.77-1.727V1.727C24 .774 23.208 0 22.23 0zM7.06 20.452H3.548V9h3.513v11.452zM5.304 7.63c-1.127 0-2.04-.914-2.04-2.04 0-1.126.913-2.04 2.04-2.04 1.127 0 2.04.914 2.04 2.04 0 1.127-.913 2.04-2.04 2.04zm15.148 12.822h-3.513v-5.544c0-1.32-.025-3.014-1.837-3.014-1.837 0-2.12 1.437-2.12 2.924v5.634h-3.514V9h3.373v1.561h.048c.469-.888 1.613-1.837 3.318-1.837 3.546 0 4.201 2.334 4.201 5.368v6.9z" />
+                    </svg>
+                    LinkedIn
+                </a>
+            </div>
+        </div>
+
+        <!-- External JS (ML / logic here) -->
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+        
+</body>
+
+</html>

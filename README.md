@@ -51,6 +51,7 @@ python app.py
 Open your browser and go to:
 http://127.0.0.1:5000
 
+
 📊 ML Model
 
 Algorithm: Random Forest / Logistic Regression (replace with your actual model)
@@ -63,7 +64,7 @@ Model is saved in model.pkl using pickle for inference in the Flask app
 
 📈 Results
 
-Accuracy: XX% (replace with your model accuracy)
+Accuracy: 97.7% (replace with your model accuracy)
 
 Confusion matrix and other metrics can be added in the training notebook
 
